@@ -10,7 +10,11 @@
   <meta property="og:title" content="Project Hail Mary — A Tribute" />
   <meta property="og:description" content="A fan tribute to Andy Weir's novel and the Amazon MGM film — featuring Rocky, his synthesized voice, and the science of Astrophage." />
   <meta property="og:url" content="https://highviewone.github.io/ProjectHailMary/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://highviewone.github.io/ProjectHailMary/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Project Hail Mary, a tribute: Rocky the Eridian among the stars" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
   <style>
@@ -119,6 +123,13 @@
       }
       nav ul { gap: 1.1rem; }
       nav a { font-size: 0.82rem; white-space: nowrap; }
+    }
+    /* six links have to fit on one line on phones */
+    @media (max-width: 400px) { nav ul { gap: 0.75rem; } }
+    @media (max-width: 350px) {
+      nav .inner { padding: 0.6rem 0.5rem; }
+      nav ul { gap: 0.55rem; }
+      nav a { font-size: 0.75rem; }
     }
 
     /* ─── Hero ──────────────────────────────────────────────── */
@@ -760,6 +771,7 @@
       <li><a href="#book">Book</a></li>
       <li><a href="#plot">Story</a></li>
       <li><a href="#characters">Characters</a></li>
+      <li><a href="#quotes">Quotes</a></li>
       <li><a href="#movie">Movie</a></li>
       <li><a href="#science">Science</a></li>
     </ul>
@@ -1373,6 +1385,8 @@
       if (!AC) { speaking = false; return; }
 
       const actx   = new AC();
+      // Safari can create the context suspended, which would play silence
+      if (actx.state === 'suspended') actx.resume();
       const master = actx.createGain();
       // Simple feedback-delay reverb
       const echo     = actx.createDelay(0.5);

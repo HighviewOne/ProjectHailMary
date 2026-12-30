@@ -74,6 +74,7 @@ repository root, so editing `index.html` and pushing is all it takes to ship.
 ProjectHailMary/
 ├── index.html              # The entire site (markup, styles, scripts)
 ├── favicon.svg             # Gold-star-and-teal-ring favicon
+├── og-image.png            # Preview image for shared links (1200×630)
 ├── .github/
 │   ├── banner.svg          # README banner
 │   ├── ISSUE_TEMPLATE/     # Bug report & idea forms
