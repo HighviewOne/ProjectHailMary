@@ -17,10 +17,12 @@ This is a tribute, so getting the canon right matters more than anything else. E
 source. Never invent quotes.
 
 - Rocky has **no eyes**. Eridians sense by sound. Don't draw or describe eyes or "sensory organs".
+- Rocky's carapace is roughly **pentagonal**, with five limbs and **three** fingers per hand. No face, so no marks that read as one.
 - Rocky breathes **ammonia** (NH₃, about 29 atm), not "ammonium".
 - The Hail Mary accelerates at **1.5 g**. The trip takes ~3.9 years aboard and ~13 years on Earth.
 - Eva Stratt **heads** Project Hail Mary on Earth; she is not the mission commander.
-- Tau Ceti has **candidate** exoplanets, not confirmed ones.
+- Tau Ceti has only **proposed, disputed** planets (a 2025 ESPRESSO study detected none; NASA's archive demoted planet e in 2026 and flags f, g and h as controversial).
+- Astrophage absorbs stellar energy; don't call it photosynthetic. Lord & Miller *produced* Into the Spider-Verse, they didn't direct it.
 - The film opened in theaters on **March 20, 2026** and has streamed on Prime Video since **July 3, 2026**. It was directed by Phil Lord & Christopher
   Miller, stars Ryan Gosling and Sandra Hüller (Stratt), and has a screenplay by Drew Goddard.
 - **James Ortiz** voices Rocky and led his puppeteers on set; Framestore did the digital animation.

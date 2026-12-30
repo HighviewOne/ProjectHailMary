@@ -104,7 +104,9 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.75rem;
+      flex-wrap: wrap; /* zoomed-in text wraps instead of running off screen */
+      justify-content: center;
+      gap: 0 1.75rem;
     }
 
     nav a {
@@ -116,6 +118,19 @@
     }
 
     nav a:hover, nav a.active { color: var(--blue); }
+    nav a.active { text-decoration: underline; text-underline-offset: 0.35em; }
+
+    .skip-link {
+      position: fixed;
+      top: 0.5rem; left: 0.5rem;
+      z-index: 200;
+      padding: 0.6rem 1rem;
+      background: var(--bg);
+      color: var(--gold);
+      border-radius: 0.5rem;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
 
     @media (max-width: 720px) {
       nav .inner {
@@ -123,14 +138,14 @@
         gap: 0.35rem;
         padding: 0.6rem 1rem;
       }
-      nav ul { gap: 1.1rem; }
+      nav ul { gap: 0 1.1rem; }
       nav a { font-size: 0.82rem; white-space: nowrap; }
     }
     /* six links have to fit on one line on phones */
-    @media (max-width: 400px) { nav ul { gap: 0.75rem; } }
+    @media (max-width: 400px) { nav ul { gap: 0 0.75rem; } }
     @media (max-width: 350px) {
       nav .inner { padding: 0.6rem 0.5rem; }
-      nav ul { gap: 0.55rem; }
+      nav ul { gap: 0 0.55rem; }
       nav a { font-size: 0.75rem; }
     }
 
@@ -764,12 +779,13 @@
   </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
 
 <!-- Star field canvas -->
 <canvas id="starfield" aria-hidden="true"></canvas>
 
 <!-- Navigation -->
-<nav>
+<nav aria-label="Sections">
   <div class="inner">
     <a href="#hero" class="brand">Project Hail Mary</a>
     <ul>
@@ -783,7 +799,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- ── HERO ─────────────────────────────────────────────────── -->
 <section id="hero">
   <div class="pulse-ring" aria-hidden="true"></div>
@@ -795,6 +811,10 @@
     <h1 class="hero-title">Project Hail Mary</h1>
     <p class="hero-subtitle">
       One man. One ship. One last chance to save <em>everything</em>.<br>
+      The Sun is dimming. A science teacher wakes up alone, light-years from home,
+      and someone else out there is looking for the same answer.
+    </p>
+    <p class="hero-subtitle">
       The novel by <em>Andy Weir</em> &amp; the motion picture from Amazon MGM Studios.
     </p>
     <a href="#book" class="hero-cta">Explore the Mission</a>
@@ -824,8 +844,8 @@
 
       <div class="reveal">
         <p class="book-blurb">
-          When all of humanity needs saving, a lone astronaut wakes up millions of
-          miles from Earth with no memory of who he is or how he got there. What he
+          When all of humanity needs saving, a lone astronaut wakes up light-years
+          from Earth with no memory of who he is or how he got there. What he
           discovers will change the fate of two civilizations.
         </p>
         <div class="book-facts">
@@ -876,7 +896,7 @@
     <div class="timeline">
       <div class="timeline-item reveal">
         <h3>The Sun Is Dimming</h3>
-        <p>Scientists detect that the Sun is losing luminosity at an alarming rate. The culprit: <em>Astrophage</em>, a single-celled photosynthetic organism that feeds directly on stellar energy. Earth has perhaps thirty years before an ice age ends civilization.</p>
+        <p>Scientists detect that the Sun is losing luminosity at an alarming rate. The culprit: <em>Astrophage</em>, a single-celled organism that feeds directly on stellar energy. Earth has perhaps thirty years before an ice age ends civilization.</p>
       </div>
       <div class="timeline-item reveal">
         <h3>The Hail Mary Mission</h3>
@@ -895,8 +915,8 @@
         <p>Working across species, language barriers, and wildly different biologies, Grace and Rocky pool their science to understand Astrophage. Their unlikely friendship becomes the story's beating heart.</p>
       </div>
       <div class="timeline-item reveal">
-        <h3>The Choice</h3>
-        <p>With a solution in hand, Grace must make an impossible decision — one that defines what it truly means to be human, and to be alive in an indifferent universe.</p>
+        <h3>What Comes Next</h3>
+        <p>Two scientists, two dimming stars, and a problem no one on either world has solved. How it turns out is best discovered for yourself.</p>
       </div>
     </div>
   </div>
@@ -951,11 +971,10 @@
             <line x1="241" y1="155" x2="259" y2="155" stroke="#5a2808" stroke-width="1.2" stroke-opacity="0.5"/>
             <line x1="243" y1="142" x2="257" y2="142" stroke="#5a2808" stroke-width="1.2" stroke-opacity="0.5"/>
             <line x1="245" y1="130" x2="255" y2="130" stroke="#5a2808" stroke-width="1.2" stroke-opacity="0.5"/>
-            <ellipse cx="245"   cy="101"  rx="4" ry="9.5" fill="url(#rk-finger)" transform="rotate(-32,245,101)"/>
-            <ellipse cx="247.5" cy="99.5" rx="4" ry="9.5" fill="url(#rk-finger)" transform="rotate(-16,247.5,99.5)"/>
-            <ellipse cx="250"   cy="99"   rx="4" ry="9.5" fill="url(#rk-finger)"/>
-            <ellipse cx="252.5" cy="99.5" rx="4" ry="9.5" fill="url(#rk-finger)" transform="rotate(16,252.5,99.5)"/>
-            <ellipse cx="255"   cy="101"  rx="4" ry="9.5" fill="url(#rk-finger)" transform="rotate(32,255,101)"/>
+            <!-- Three triangular fingers -->
+            <path d="M 245,111 L 250,85 L 255,111 Z" fill="url(#rk-finger)" transform="rotate(-38,250,111)"/>
+            <path d="M 245,111 L 250,85 L 255,111 Z" fill="url(#rk-finger)" transform="rotate(38,250,111)"/>
+            <path d="M 245,111 L 250,83 L 255,111 Z" fill="url(#rk-finger)"/>
           </g>
         </defs>
 
@@ -981,7 +1000,8 @@
         <use href="#rk-limb-shape" transform="rotate(288,250,250)" filter="url(#rk-drop)"/>
 
         <!-- ═══ CENTRAL BODY (on top of limb bases) ═══ -->
-        <circle cx="250" cy="250" r="74" fill="url(#rk-body)" filter="url(#rk-drop)"/>
+        <!-- Roughly pentagonal carapace, one corner per limb -->
+        <polygon points="250.0,170.0 326.1,225.3 297.0,314.7 203.0,314.7 173.9,225.3" fill="url(#rk-body)" stroke="url(#rk-body)" stroke-width="14" stroke-linejoin="round" filter="url(#rk-drop)"/>
 
         <!-- Carapace scute ridges radiating toward each limb -->
         <g stroke="#5a2808" stroke-width="1.5" stroke-opacity="0.35" fill="none">
@@ -991,8 +1011,8 @@
           <line x1="250" y1="176" x2="250" y2="210" transform="rotate(216,250,250)"/>
           <line x1="250" y1="176" x2="250" y2="210" transform="rotate(288,250,250)"/>
           <!-- Concentric plate rings -->
-          <circle cx="250" cy="250" r="54" stroke-opacity="0.25"/>
-          <circle cx="250" cy="250" r="34" stroke-opacity="0.2"/>
+          <polygon points="250.0,188.0 309.0,230.8 286.4,300.2 213.6,300.2 191.0,230.8" stroke-opacity="0.25"/>
+          <polygon points="250.0,210.0 288.0,237.6 273.5,282.4 226.5,282.4 212.0,237.6" stroke-opacity="0.2"/>
         </g>
 
         <!-- Dome highlight (top carapace sheen) -->
@@ -1001,11 +1021,7 @@
         <!-- Surface specular sheen -->
         <ellipse cx="233" cy="228" rx="25" ry="19" fill="white" fill-opacity="0.07"/>
 
-        <!-- Eridians have no eyes; Rocky senses by sound and "speaks" through a vent on his carapace -->
-        <ellipse cx="250" cy="256" rx="13" ry="8" fill="#3a1a06"/>
-        <ellipse cx="250" cy="256" rx="9"  ry="5" fill="#18080a"/>
-        <!-- Sound wave -->
-        <path d="M 243,256 Q 246.5,251 250,256 Q 253.5,261 257,256" stroke="#26c6da" stroke-width="1.2" stroke-opacity="0.55" fill="none" stroke-linecap="round"/>
+        <!-- Eridians have no eyes, mouth or face, so the carapace stays blank -->
       </svg>
 
       <div>
@@ -1056,10 +1072,9 @@
         <h3 class="char-name">Rocky</h3>
         <div class="char-role">Eridian · Engineer & First Contact</div>
         <p class="char-desc">
-          An ammonia-breathing, five-limbed creature from a high-gravity world who
-          communicates through musical tones. Rocky is one of science fiction's most
-          beloved alien characters — curious, loyal, and every bit as funny as his
-          human counterpart.
+          A brilliant engineer who can build almost anything out of xenonite, an
+          astonishingly strong Eridian material. Curious, loyal, and every bit as
+          funny as his human counterpart.
         </p>
       </div>
 
@@ -1079,7 +1094,7 @@
         <h3 class="char-name">Astrophage</h3>
         <div class="char-role">Organism · The Existential Threat</div>
         <p class="char-desc">
-          A microscopic, single-celled life form that photosynthesizes stellar
+          A microscopic, single-celled life form that absorbs stellar
           radiation and reproduces at an exponential rate. Part villain, part miracle
           of biology — Astrophage blurs the line between catastrophe and wonder.
         </p>
@@ -1091,7 +1106,7 @@
 <!-- ── QUOTES ────────────────────────────────────────────────── -->
 <section id="quotes">
   <div class="container">
-    <p class="section-label reveal">Memorable Lines</p>
+    <p class="section-label reveal">Memorable Lines from the Novel</p>
     <h2 class="section-title reveal">Words from the Stars</h2>
 
     <div class="quote-list">
@@ -1104,7 +1119,7 @@
         <figcaption class="quote-attr">— Rocky</figcaption>
       </figure>
       <figure class="quote-block reveal">
-        <blockquote class="quote-text"><p>&ldquo;When stupid ideas work, they become genius ideas.&rdquo;</p></blockquote>
+        <blockquote class="quote-text"><p>&ldquo;Thing is, when stupid ideas work, they become genius ideas.&rdquo;</p></blockquote>
         <figcaption class="quote-attr">— Ryland Grace</figcaption>
       </figure>
       <figure class="quote-block reveal">
@@ -1132,7 +1147,7 @@
             <span class="fact-icon" aria-hidden="true">🎬</span>
             <div>
               <strong>Directors</strong>
-              <p>Phil Lord &amp; Christopher Miller (<em>The Lego Movie</em>, <em>Spider-Man: Into the Spider-Verse</em>)</p>
+              <p>Phil Lord &amp; Christopher Miller (<em>Cloudy with a Chance of Meatballs</em>, <em>The Lego Movie</em>)</p>
             </div>
           </div>
           <div class="fact">
@@ -1167,7 +1182,7 @@
             <span class="fact-icon" aria-hidden="true">🏆</span>
             <div>
               <strong>Awards</strong>
-              <p>National Board of Review: Best Film, Best Director and Best Adapted Screenplay (2026); three Golden Globe nominations, for Best Motion Picture – Musical or Comedy, Gosling's performance and Daniel Pemberton's score</p>
+              <p>National Board of Review: Best Film, Best Director and Best Adapted Screenplay (2026); an AFI Top 10 film of the year; three Golden Globe nominations, for Best Motion Picture – Musical or Comedy, Gosling's performance and Daniel Pemberton's score</p>
             </div>
           </div>
         </div>
@@ -1201,13 +1216,13 @@
         <div class="sci-icon" aria-hidden="true">☀️</div>
         <div class="sci-title">Distance to Tau Ceti</div>
         <div class="sci-value">11.9 ly</div>
-        <div class="sci-desc">A real Sun-like star in Cetus, with several candidate exoplanets</div>
+        <div class="sci-desc">A real Sun-like star in Cetus. Planets have been proposed there, but whether they exist is still disputed</div>
       </div>
       <div class="sci-item">
         <div class="sci-icon" aria-hidden="true">⚡</div>
         <div class="sci-title">Astrophage Drive</div>
         <div class="sci-value">1.5 g</div>
-        <div class="sci-desc">Constant thrust, pushing the Hail Mary to within a whisker of light speed</div>
+        <div class="sci-desc">Constant acceleration, then a halfway flip to slow down, peaking within a whisker of light speed</div>
       </div>
       <div class="sci-item">
         <div class="sci-icon" aria-hidden="true">🔬</div>
@@ -1228,10 +1243,10 @@
         <div class="sci-desc">Rocky breathes ammonia at roughly 29 atmospheres of pressure — toxic to humans</div>
       </div>
       <div class="sci-item">
-        <div class="sci-icon" aria-hidden="true">📡</div>
-        <div class="sci-title">Communication Method</div>
-        <div class="sci-value">Tones</div>
-        <div class="sci-desc">Ryland and Rocky develop a shared language built on musical frequencies</div>
+        <div class="sci-icon" aria-hidden="true">🔢</div>
+        <div class="sci-title">Eridian Counting</div>
+        <div class="sci-value">Base 6</div>
+        <div class="sci-desc">Eridians count in sixes, a natural fit for hands with three fingers each</div>
       </div>
     </div>
   </div>
@@ -1301,11 +1316,13 @@
     if (!reduceMotion.matches) requestAnimationFrame(loop);
   }
 
-  window.addEventListener('resize', () => { resize(); drawStars(performance.now() / 1000); });
-  reduceMotion.addEventListener('change', () => requestAnimationFrame(loop));
-  resize();
-  initStars();
-  requestAnimationFrame(loop);
+  if (ctx) window.addEventListener('resize', () => { resize(); drawStars(performance.now() / 1000); });
+  if (ctx) reduceMotion.addEventListener('change', () => requestAnimationFrame(loop));
+  if (ctx) {
+    resize();
+    initStars();
+    requestAnimationFrame(loop);
+  }
 
   /* ─── Scroll reveal ──────────────────────────────────── */
   const observer = new IntersectionObserver(
@@ -1333,7 +1350,10 @@
       entries.forEach((e) => {
         if (e.isIntersecting) {
           navLinks.forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`);
+            const current = a.getAttribute('href') === `#${e.target.id}`;
+            a.classList.toggle('active', current);
+            if (current) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
           });
         }
       });
@@ -1444,13 +1464,13 @@
         ? null
         : setInterval(() => spawnNote(showcase), 420);
 
-      const DURATION = 3700;
+      const DURATION = 4300; // last tone ends at 3.4 s; the rest is echo
       setTimeout(() => {
         clearInterval(noteInterval);
         btn.classList.remove('playing');
         btn.querySelector('.btn-icon').textContent = '▶';
         label.textContent = 'Hear Rocky Speak';
-        status.textContent = '';
+        status.textContent = 'Rocky has finished speaking.';
         svg.classList.remove('speaking');
         speaking = false;
         actx.close();
