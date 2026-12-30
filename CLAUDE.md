@@ -23,6 +23,9 @@ source. Never invent quotes.
 - Tau Ceti has **candidate** exoplanets, not confirmed ones.
 - The film opened in theaters on **March 20, 2026** and has streamed on Prime Video since **July 3, 2026**. It was directed by Phil Lord & Christopher
   Miller, stars Ryan Gosling and Sandra Hüller (Stratt), and has a screenplay by Drew Goddard.
+- **James Ortiz** voices Rocky and led his puppeteers on set; Framestore did the digital animation.
+- Awards as of 2026-12-29: National Board of Review Best Film, Director and Adapted Screenplay; three Golden Globe
+  nominations. The Globes are on January 10, 2027 and Oscar nominations on January 21, so update the Awards row then.
 - Quotes in the Quotes section are verified against the book (see the Goodreads quotes page).
 - Keep the plot spoiler-light. Don't reveal the ending.
 

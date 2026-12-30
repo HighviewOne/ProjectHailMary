@@ -15,6 +15,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Project Hail Mary, a tribute: Rocky the Eridian among the stars" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://highviewone.github.io/ProjectHailMary/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
   <style>
@@ -26,6 +27,7 @@
       --blue:   #4fc3f7;
       --teal:   #26c6da;
       --purple: #7c4dff;
+      --blue-deep: #1a6fd0; /* dark enough for white text */
       --dim:    #b0bec5;
       --bg:     #060a10;
       --card:   rgba(255,255,255,0.04);
@@ -166,7 +168,8 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 0.5rem;
+      padding-bottom: 0.15em; /* the gradient stops at the box edge, which cut off the j and y */
+      margin-bottom: 0.25rem;
     }
 
     .hero-subtitle {
@@ -184,7 +187,7 @@
     .hero-cta {
       display: inline-block;
       padding: 0.85rem 2rem;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
+      background: linear-gradient(135deg, var(--blue-deep), var(--purple));
       color: #fff;
       border-radius: 3rem;
       text-decoration: none;
@@ -312,6 +315,8 @@
       border-top: 1px solid rgba(255,255,255,0.1);
       padding-top: 0.75rem;
     }
+
+    .book-blurb { color: var(--dim); margin-bottom: 1.5rem; }
 
     .book-facts { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.75rem; }
 
@@ -589,7 +594,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #fff;
-      background: linear-gradient(135deg, #00a8e0, #0066cc);
+      background: var(--blue-deep);
       padding: 0.3rem 0.75rem;
       border-radius: 2rem;
       position: relative;
@@ -645,8 +650,8 @@
     }
 
     footer p { color: var(--dim); font-size: 0.85rem; }
-    footer a { color: var(--teal); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    footer a { color: var(--teal); text-decoration: underline; text-underline-offset: 0.2em; }
+    footer a:hover { color: #fff; }
     footer .footer-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
     footer .footer-title { color: #fff; font-weight: 700; margin-bottom: 0.4rem; }
     footer .footer-note { margin-top: 0.75rem; font-size: 0.78rem; }
@@ -802,8 +807,8 @@
     <p class="section-label reveal">The Novel</p>
     <h2 class="section-title reveal">Andy Weir's Masterpiece</h2>
     <p class="section-lead reveal">
-      Published in May 2021, <em>Project Hail Mary</em> soared to the top of the
-      New York Times bestseller list and cemented Andy Weir as one of the great
+      Published in May 2021, <em>Project Hail Mary</em> became a
+      New York Times bestseller and cemented Andy Weir as one of the great
       science-fiction storytellers of our era.
     </p>
 
@@ -818,7 +823,7 @@
       </div>
 
       <div class="reveal">
-        <p style="color: var(--dim); margin-bottom: 1.5rem;">
+        <p class="book-blurb">
           When all of humanity needs saving, a lone astronaut wakes up millions of
           miles from Earth with no memory of who he is or how he got there. What he
           discovers will change the fate of two civilizations.
@@ -828,7 +833,7 @@
             <span class="fact-icon" aria-hidden="true">🏆</span>
             <div>
               <strong>Awards</strong>
-              <p>Hugo Award finalist; Goodreads Choice Award for Science Fiction (2021)</p>
+              <p>Dragon Award for Best Science Fiction Novel (2021); Goodreads Choice Award for Science Fiction (2021); Hugo Award finalist (2022)</p>
             </div>
           </div>
           <div class="fact">
@@ -849,7 +854,7 @@
             <span class="fact-icon" aria-hidden="true">⭐</span>
             <div>
               <strong>Reception</strong>
-              <p>4.52 / 5 on Goodreads from over 1 million ratings — one of the highest-rated sci-fi novels of the decade</p>
+              <p>4.5 / 5 on Goodreads from nearly 2 million ratings — one of the highest-rated sci-fi novels of the decade</p>
             </div>
           </div>
         </div>
@@ -901,7 +906,7 @@
 <section id="characters">
   <div class="container">
     <p class="section-label reveal">The Characters</p>
-    <h2 class="section-title reveal">Crew & Companions</h2>
+    <h2 class="section-title reveal">Crew &amp; Companions</h2>
     <p class="section-lead reveal">
       Two beings from different stars, united by science — and something more.
     </p>
@@ -1036,7 +1041,7 @@
     <div class="char-grid">
       <div class="char-card reveal">
         <div class="char-avatar human" aria-hidden="true">🧑‍🔬</div>
-        <div class="char-name">Ryland Grace</div>
+        <h3 class="char-name">Ryland Grace</h3>
         <div class="char-role">Protagonist · Astronaut & Scientist</div>
         <p class="char-desc">
           A junior high school science teacher turned reluctant hero. Grace's boundless
@@ -1048,7 +1053,7 @@
 
       <div class="char-card reveal">
         <div class="char-avatar alien" aria-hidden="true">🪐</div>
-        <div class="char-name">Rocky</div>
+        <h3 class="char-name">Rocky</h3>
         <div class="char-role">Eridian · Engineer & First Contact</div>
         <p class="char-desc">
           An ammonia-breathing, five-limbed creature from a high-gravity world who
@@ -1060,7 +1065,7 @@
 
       <div class="char-card reveal">
         <div class="char-avatar human" aria-hidden="true">👩‍⚕️</div>
-        <div class="char-name">Eva Stratt</div>
+        <h3 class="char-name">Eva Stratt</h3>
         <div class="char-role">Head of Project Hail Mary · Earth</div>
         <p class="char-desc">
           The cold, pragmatic European official granted unprecedented authority over
@@ -1071,7 +1076,7 @@
 
       <div class="char-card reveal">
         <div class="char-avatar alien" aria-hidden="true">🌟</div>
-        <div class="char-name">Astrophage</div>
+        <h3 class="char-name">Astrophage</h3>
         <div class="char-role">Organism · The Existential Threat</div>
         <p class="char-desc">
           A microscopic, single-celled life form that photosynthesizes stellar
@@ -1126,7 +1131,7 @@
           <div class="fact">
             <span class="fact-icon" aria-hidden="true">🎬</span>
             <div>
-              <strong>Director</strong>
+              <strong>Directors</strong>
               <p>Phil Lord &amp; Christopher Miller (<em>The Lego Movie</em>, <em>Spider-Man: Into the Spider-Verse</em>)</p>
             </div>
           </div>
@@ -1134,14 +1139,14 @@
             <span class="fact-icon" aria-hidden="true">⭐</span>
             <div>
               <strong>Starring</strong>
-              <p>Ryan Gosling as Ryland Grace and Sandra Hüller as Eva Stratt, with Lionel Boyce, Ken Leung and Milana Vayntrub</p>
+              <p>Ryan Gosling as Ryland Grace, Sandra Hüller as Eva Stratt and James Ortiz as Rocky, with Lionel Boyce, Ken Leung and Milana Vayntrub</p>
             </div>
           </div>
           <div class="fact">
             <span class="fact-icon" aria-hidden="true">🏢</span>
             <div>
               <strong>Studio</strong>
-              <p>Amazon MGM Studios; produced by Amy Pascal, Phil Lord, Christopher Miller and Aditya Sood</p>
+              <p>Amazon MGM Studios; produced by Amy Pascal, Ryan Gosling, Phil Lord, Christopher Miller, Aditya Sood, Rachel O'Connor and Andy Weir</p>
             </div>
           </div>
           <div class="fact">
@@ -1154,8 +1159,15 @@
           <div class="fact">
             <span class="fact-icon" aria-hidden="true">🌠</span>
             <div>
-              <strong>Production Note</strong>
-              <p>The filmmakers took on the beloved challenge of bringing Rocky — one of sci-fi's most cherished alien characters — to the screen</p>
+              <strong>Bringing Rocky to Life</strong>
+              <p>James Ortiz voiced Rocky and led the team of puppeteers who performed him on set opposite Gosling, blended with digital animation by Framestore</p>
+            </div>
+          </div>
+          <div class="fact">
+            <span class="fact-icon" aria-hidden="true">🏆</span>
+            <div>
+              <strong>Awards</strong>
+              <p>National Board of Review: Best Film, Best Director and Best Adapted Screenplay (2026); three Golden Globe nominations, for Best Motion Picture – Musical or Comedy, Gosling's performance and Daniel Pemberton's score</p>
             </div>
           </div>
         </div>
